@@ -1,0 +1,6 @@
+{
+  "name": "TraceDeck",
+  "description": "Personal cybersecurity, learning, career, and productivity operating system. Build skills, track progress, and document evidence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

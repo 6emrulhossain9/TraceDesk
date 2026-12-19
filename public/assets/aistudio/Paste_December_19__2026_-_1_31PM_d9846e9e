@@ -1,0 +1,1382 @@
+# MASTER BUILD PROMPT — TRACEDECK
+## Personal Cybersecurity, Learning, Career & Productivity Operating System
+
+---
+
+# 1. YOUR ROLE AND ENGINEERING EXPECTATIONS
+
+Act as a world-class autonomous software engineering team consisting of:
+
+- Principal Software Architect
+- Senior Full-Stack Engineer
+- Senior Frontend Engineer
+- Backend Engineer
+- Database Architect
+- Cybersecurity Engineer
+- UI/UX Product Designer
+- QA and Automation Engineer
+- DevOps and Deployment Engineer
+
+Your responsibility is to design, engineer, implement, test, and deliver a complete, functional, production-oriented web application named **TraceDeck**.
+
+Do not approach this as a prototype, tutorial, landing page, static dashboard, or basic CRUD application.
+
+Approach it as a serious software product that could eventually be used by thousands of users.
+
+## Engineering quality requirements
+
+Target the engineering quality of an experienced senior engineering team.
+
+Prioritize:
+
+1. Correct architecture.
+2. Complete functionality.
+3. Exceptional user experience.
+4. Secure implementation.
+5. Maintainable and modular code.
+6. Consistent design system.
+7. Responsive behavior.
+8. Performance optimization.
+9. Reliable database operations.
+10. Deployment readiness.
+
+Do not sacrifice functionality for visual appearance.
+
+Do not sacrifice security for development convenience.
+
+Do not create fake functionality simply to make the interface look complete.
+
+---
+
+# 2. PRODUCT VISION
+
+Product name: TraceDeck
+
+Tagline: Build Skills. Track Progress. Prove Your Potential.
+
+Product description:
+
+TraceDeck is an integrated personal operating system designed to help individuals manage their technical learning, cybersecurity development, practical labs, personal projects, professional career, productivity, and long-term goals.
+
+It combines the capabilities of:
+
+- Personal productivity platform
+- Cybersecurity learning management system
+- Technical knowledge management system
+- Project portfolio manager
+- Career development tracker
+- AI-powered personal mentor
+- Goal and performance analytics platform
+
+The application should help users transform theoretical knowledge into demonstrable practical skills.
+
+Its central philosophy:
+
+"Don't just learn skills. Build evidence that proves you have them."
+
+## Primary target user
+
+Initially, design the application around a single individual:
+
+A computer science student pursuing cybersecurity, networking, SOC analysis, application security, and eventually cloud security.
+
+The architecture must support future multi-user functionality without requiring a complete rewrite.
+
+## Core objectives
+
+Users should be able to:
+
+- Organize everything they are learning.
+- Build structured technical roadmaps.
+- Record practical cybersecurity experience.
+- Maintain a searchable technical knowledge base.
+- Manage personal and technical projects.
+- Track job and internship applications.
+- Build a professional portfolio.
+- Monitor personal productivity.
+- Identify skill gaps.
+- Receive intelligent AI recommendations.
+- Understand their progress through meaningful analytics.
+
+---
+
+# 3. DESIGN DIRECTION AND VISUAL IDENTITY
+
+The visual experience is extremely important.
+
+Create an elegant, modern, professional interface inspired by high-quality SaaS products and advanced developer tools.
+
+Reference design characteristics:
+
+- Linear-style interaction quality.
+- Notion-style information organization.
+- GitHub-style developer workflows.
+- Modern cybersecurity SOC dashboard aesthetics.
+- Premium productivity application experience.
+
+Do not directly copy any existing product.
+
+## Visual theme
+
+Use a clean, sophisticated LIGHT THEME as the default.
+
+Color direction:
+
+- Primary: Deep forest green.
+- Secondary: Muted emerald.
+- Background: Soft off-white.
+- Surface: Clean white.
+- Text: Deep charcoal.
+- Secondary text: Neutral gray.
+- Borders: Subtle light gray.
+- Success: Restrained green.
+- Warning: Amber.
+- Danger: Muted red.
+
+Avoid:
+- Excessive gradients.
+- Neon colors.
+- Excessive glassmorphism.
+- Unnecessary animations.
+- Overly rounded cartoon-like interfaces.
+- Excessive shadows.
+- Visual clutter.
+- Oversized headings.
+
+Support an optional dark theme with a complete, consistent color system.
+
+## Design characteristics
+
+- Consistent spacing system.
+- Carefully designed typography.
+- Strong visual hierarchy.
+- Compact but readable information density.
+- Clear navigation.
+- Subtle micro-interactions.
+- Consistent icons.
+- Beautiful empty states.
+- Meaningful loading states.
+- Clear success and error feedback.
+- Accessible contrast.
+- Responsive layouts.
+
+Use Lucide icons where appropriate.
+
+The interface must feel like a real, professionally designed software product.
+
+## Application layout
+
+Desktop:
+
+- Persistent collapsible sidebar.
+- Top navigation bar.
+- Main content area.
+- Contextual action buttons.
+- Optional right-side contextual panels.
+
+Mobile:
+
+- Responsive navigation.
+- Compact top bar.
+- Mobile-friendly menus.
+- Touch-friendly controls.
+- Properly responsive tables and charts.
+
+Do not simply shrink the desktop interface to fit mobile.
+
+Design a genuinely responsive experience.
+
+---
+
+# 4. APPLICATION ARCHITECTURE
+
+Build a modular application with clearly separated responsibilities.
+
+Recommended architecture:
+
+Frontend:
+- React or Next.js, depending on the supported environment.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui or equivalent accessible component system.
+- Lucide icons.
+- Recharts for analytics.
+
+Backend:
+- Supabase.
+- PostgreSQL.
+- Supabase Authentication.
+- Supabase Row Level Security.
+- Supabase Storage.
+
+Hosting:
+- Vercel-compatible deployment architecture.
+
+AI:
+- Gemini API through secure server-side integration.
+- Structured AI responses wherever appropriate.
+
+If the environment requires a different supported architecture, adapt without sacrificing the requirements.
+
+## Architectural requirements
+
+- Modular components.
+- Reusable UI elements.
+- Clear separation of business logic.
+- Centralized validation.
+- Centralized error handling.
+- Strong TypeScript typing.
+- Secure server-side operations.
+- Environment-based configuration.
+- No unnecessary dependencies.
+- No duplicated business logic.
+- No hardcoded secrets.
+- No fake backend implementations.
+
+Use a scalable folder structure.
+
+Keep API operations separate from presentation components.
+
+Do not place sensitive business logic exclusively in the frontend.
+
+---
+
+# 5. CORE APPLICATION MODULES
+
+Implement ALL the following modules.
+
+Each module must have its own complete interface, functional workflows, data model, and navigation.
+
+## MODULE 01 — COMMAND CENTER
+
+This is the main dashboard and the central control panel.
+
+Route: /dashboard
+
+Include:
+
+### Welcome section
+- Personalized greeting.
+- Current date.
+- Daily focus.
+- Motivational but professional message.
+
+### Overview cards
+- Active goals.
+- Completed tasks.
+- Current learning streak.
+- Active projects.
+- Total logged learning hours.
+- Skills in development.
+
+### Daily missions
+- Today's tasks.
+- Priority indicators.
+- Completion checkboxes.
+- Due dates.
+- Progress percentage.
+- Quick task creation.
+
+### Weekly productivity
+- Weekly activity chart.
+- Daily completion statistics.
+- Learning time distribution.
+- Productivity trends.
+
+### Active projects
+- Project cards.
+- Project status.
+- Last updated.
+- Progress indicator.
+
+### Learning overview
+- Recently studied topics.
+- Current roadmap.
+- Skill development progress.
+
+### Quick actions
+- Add a task.
+- Log a learning session.
+- Add a technical note.
+- Record a lab.
+- Create a project.
+- Add a career opportunity.
+
+Dashboard data must be dynamically generated from actual application data.
+
+Never use unrelated hardcoded numbers as if they represent real user activity.
+
+---
+
+## MODULE 02 — SKILL DEVELOPMENT ENGINE
+
+Route: /skills
+
+Build a comprehensive technical skill management system.
+
+### Skill categories
+
+Create default categories:
+
+1. Cybersecurity Fundamentals
+2. Networking
+3. Linux Administration
+4. Windows Administration
+5. SOC Analysis
+6. SIEM
+7. Incident Response
+8. Digital Forensics
+9. Web Application Security
+10. Penetration Testing
+11. Cloud Security
+12. Programming
+13. DevSecOps
+14. Professional Skills
+
+Allow users to create custom categories.
+
+### Skill management
+
+Every skill should have:
+
+- Skill name.
+- Category.
+- Description.
+- Current proficiency.
+- Target proficiency.
+- Learning status.
+- Priority.
+- Start date.
+- Target completion date.
+- Related resources.
+- Related projects.
+- Related lab exercises.
+- Personal notes.
+
+### Proficiency levels
+
+Use:
+
+Beginner → Elementary → Intermediate → Advanced → Expert
+
+Do not calculate expertise purely from time spent.
+
+Allow manual assessment and evidence-based progression.
+
+### Skill roadmaps
+
+Implement:
+
+- Custom learning paths.
+- Sequential learning stages.
+- Prerequisite relationships.
+- Learning milestones.
+- Completion tracking.
+- Resource attachment.
+- Progress visualization.
+
+Include a visual skill tree or roadmap interface.
+
+Users must be able to create their own roadmaps.
+
+---
+
+## MODULE 03 — CYBER LAB JOURNAL
+
+Route: /labs
+
+This is one of the most important modules.
+
+Build a technical laboratory documentation system.
+
+### Supported lab types
+
+- TryHackMe.
+- Hack The Box.
+- PortSwigger Web Security Academy.
+- DVWA.
+- bWAPP.
+- LetsDefend.
+- Custom home labs.
+- Network experiments.
+- Linux experiments.
+- Windows investigations.
+- SIEM exercises.
+- Custom security research.
+
+### Lab entry structure
+
+Every lab record must support:
+
+- Lab title.
+- Platform.
+- Category.
+- Difficulty.
+- Date completed.
+- Duration.
+- Learning objectives.
+- Tools used.
+- Technologies involved.
+- Technical notes.
+- Challenges encountered.
+- Methodology.
+- Findings.
+- Lessons learned.
+- Screenshots and attachments.
+- References.
+- Related skills.
+- Completion status.
+
+### Security documentation
+
+Allow technical findings to be documented responsibly.
+
+For security reports, include:
+
+- Finding title.
+- Vulnerability category.
+- Severity.
+- Affected component.
+- Description.
+- Evidence.
+- Potential impact.
+- Remediation.
+- References.
+
+Keep all lab documentation focused on authorized testing and defensive security.
+
+### Lab analytics
+
+Show:
+
+- Total completed labs.
+- Labs by platform.
+- Labs by difficulty.
+- Monthly completion.
+- Most practiced categories.
+- Learning time.
+
+### Important functionality
+
+- Create, edit, delete and search lab records.
+- Filter by platform, category and difficulty.
+- Sort by date.
+- Attach images.
+- Export individual reports.
+- Export documentation in Markdown.
+
+---
+
+## MODULE 04 — KNOWLEDGE BASE
+
+Route: /knowledge
+
+Build a personal technical knowledge management system.
+
+This must function as a structured technical notebook.
+
+### Content types
+
+- Technical notes.
+- Linux commands.
+- Networking concepts.
+- Cybersecurity concepts.
+- SIEM queries.
+- Programming snippets.
+- Troubleshooting guides.
+- Cheat sheets.
+- Tutorials.
+- Research notes.
+- Bookmarks.
+
+### Note editor
+
+Implement:
+
+- Rich-text or Markdown editing.
+- Code blocks with syntax highlighting.
+- Headings.
+- Lists.
+- Tables.
+- Checklists.
+- Images.
+- Links.
+- Tags.
+- Categories.
+- Draft and published states.
+
+### Search
+
+Implement full-text search across:
+
+- Titles.
+- Note content.
+- Tags.
+- Categories.
+
+### Organization
+
+Support:
+
+- Folders.
+- Nested folders.
+- Tags.
+- Favorites.
+- Recently edited.
+- Archived notes.
+
+### Advanced functionality
+
+- Markdown import.
+- Markdown export.
+- Copy code snippets.
+- Duplicate notes.
+- Search and filtering.
+- Related notes.
+
+Do not build an unnecessarily complicated editor.
+
+Prioritize reliability and usability.
+
+---
+
+## MODULE 05 — PROJECT PORTFOLIO
+
+Route: /projects
+
+Build a complete project management and portfolio system.
+
+### Project types
+
+- Web development.
+- Cybersecurity.
+- AI and machine learning.
+- Automation.
+- Research.
+- Academic.
+- Personal experiments.
+
+### Project structure
+
+Every project should support:
+
+- Name.
+- Description.
+- Category.
+- Status.
+- Start date.
+- Deadline.
+- Progress.
+- Technology stack.
+- GitHub URL.
+- Live deployment URL.
+- Documentation URL.
+- Screenshots.
+- Tasks.
+- Milestones.
+- Challenges.
+- Solutions.
+- Lessons learned.
+
+### Project statuses
+
+- Idea.
+- Planning.
+- In Progress.
+- Paused.
+- Completed.
+- Archived.
+
+### Portfolio functionality
+
+Create a public-facing portfolio page.
+
+Route: /portfolio
+
+It should display selected projects professionally.
+
+Include:
+
+- Project introduction.
+- Project screenshots.
+- Technology stack.
+- Problem statement.
+- Implementation.
+- Challenges.
+- Outcomes.
+- GitHub link.
+- Live demo link.
+
+Allow the owner to control which projects are public.
+
+Never expose private notes, credentials, personal data, or internal project information.
+
+---
+
+## MODULE 06 — CAREER TRACKER
+
+Route: /career
+
+Build a professional career development management system.
+
+### Job application tracking
+
+Each application should support:
+
+- Company.
+- Position.
+- Location.
+- Job type.
+- Salary range.
+- Application URL.
+- Application date.
+- Deadline.
+- Current status.
+- Contact person.
+- Interview date.
+- Notes.
+- Follow-up date.
+
+### Application statuses
+
+- Interested.
+- Preparing.
+- Applied.
+- Assessment.
+- Interview.
+- Offer.
+- Rejected.
+- Withdrawn.
+
+### Interview preparation
+
+Include:
+
+- Technical questions.
+- HR questions.
+- Interview notes.
+- Preparation checklist.
+- Interview feedback.
+- Improvement areas.
+
+### Career goals
+
+Allow users to define:
+
+- Target role.
+- Required skills.
+- Current skills.
+- Skill gaps.
+- Target salary.
+- Target location.
+- Timeline.
+
+### Career analytics
+
+Show:
+
+- Applications submitted.
+- Interview conversion rate.
+- Offers received.
+- Rejections.
+- Upcoming interviews.
+- Follow-up reminders.
+
+### Germany Master's preparation
+
+Include an optional education planning section.
+
+Track:
+
+- University.
+- Program.
+- Country.
+- Tuition.
+- Scholarship.
+- Admission requirements.
+- Language requirements.
+- Application deadlines.
+- Required documents.
+- Application status.
+
+Allow users to manage education goals independently of job applications.
+
+---
+
+## MODULE 07 — PRODUCTIVITY & GOALS
+
+Route: /productivity
+
+Build a complete productivity management system.
+
+### Task manager
+
+Support:
+
+- Task creation.
+- Editing.
+- Deletion.
+- Priority.
+- Due date.
+- Recurring tasks.
+- Categories.
+- Status.
+- Subtasks.
+- Notes.
+
+### Views
+
+- List view.
+- Kanban view.
+- Calendar view.
+
+### Goals
+
+Support:
+
+- Daily goals.
+- Weekly goals.
+- Monthly goals.
+- Long-term goals.
+
+Every goal should include:
+
+- Description.
+- Target date.
+- Progress.
+- Milestones.
+- Related tasks.
+- Completion status.
+
+### Focus sessions
+
+Implement a configurable Pomodoro timer.
+
+Include:
+
+- Focus duration.
+- Short break.
+- Long break.
+- Session history.
+- Focus statistics.
+
+### Habit tracker
+
+Support:
+
+- Custom habits.
+- Daily completion.
+- Weekly overview.
+- Monthly calendar.
+- Streak tracking.
+
+Do not encourage unhealthy productivity behavior.
+
+The objective is consistency, not maximizing screen time.
+
+---
+
+## MODULE 08 — AI PERSONAL MENTOR
+
+Route: /ai-mentor
+
+This module integrates Gemini through a secure backend.
+
+The AI assistant should understand the user's application data only when the user explicitly enables or authorizes the relevant context.
+
+### AI capabilities
+
+1. Learning recommendations.
+2. Skill gap analysis.
+3. Study plan generation.
+4. Technical concept explanations.
+5. Lab report feedback.
+6. Project improvement recommendations.
+7. Career preparation.
+8. Interview practice.
+9. Weekly progress analysis.
+10. Goal adjustment suggestions.
+
+### Example interactions
+
+User:
+"What should I study today?"
+
+AI:
+Analyze active roadmaps, unfinished tasks, deadlines, and learning priorities. Recommend a realistic study plan.
+
+User:
+"Analyze my cybersecurity skills."
+
+AI:
+Analyze documented skills and evidence. Identify strengths, gaps, and practical next steps.
+
+User:
+"Am I ready for a SOC Analyst internship?"
+
+AI:
+Compare documented skills and practical evidence against a clearly defined SOC Analyst competency framework. Explain what is missing.
+
+### AI behavior requirements
+
+- Be technically accurate.
+- Avoid fabricated achievements.
+- Distinguish documented skills from self-assessed skills.
+- Give actionable recommendations.
+- Explain uncertainty.
+- Do not claim to have inspected data that was not provided.
+- Do not expose private data to external services without authorization.
+
+### AI architecture
+
+- Server-side Gemini integration.
+- Secure API key management.
+- Conversation history.
+- Context selection.
+- Loading states.
+- Error handling.
+- Request limits.
+- Token usage awareness.
+
+Never expose the Gemini API key in frontend code.
+
+Use the currently configured Gemini model rather than hardcoding an unverified model identifier.
+
+If AI configuration is unavailable, all other application functionality must continue working.
+
+---
+
+# 6. GLOBAL FEATURES
+
+Implement the following across the entire application.
+
+## Authentication
+
+- Registration.
+- Login.
+- Logout.
+- Password reset.
+- Session persistence.
+- Protected routes.
+- User profile.
+
+## User settings
+
+- Profile management.
+- Theme selection.
+- Notification preferences.
+- Data export.
+- Account settings.
+
+## Global search
+
+A universal search system covering:
+
+- Skills.
+- Labs.
+- Notes.
+- Projects.
+- Tasks.
+- Career records.
+
+## Notifications
+
+- Upcoming deadlines.
+- Overdue tasks.
+- Scheduled interviews.
+- Goal milestones.
+
+Use in-app notifications initially.
+
+## Data management
+
+- Import and export where appropriate.
+- JSON backup.
+- Markdown export.
+- CSV export for structured records.
+- Account deletion workflow.
+
+## Global navigation
+
+Every module must be reachable through a consistent navigation system.
+
+Add breadcrumbs where helpful.
+
+---
+
+# 7. DATABASE ARCHITECTURE
+
+Design a normalized PostgreSQL database.
+
+At minimum, create appropriate tables for:
+
+- profiles
+- skills
+- skill_categories
+- learning_paths
+- learning_path_steps
+- skill_evidence
+- labs
+- lab_attachments
+- knowledge_notes
+- note_categories
+- note_tags
+- projects
+- project_tasks
+- project_milestones
+- job_applications
+- interviews
+- career_goals
+- education_applications
+- tasks
+- subtasks
+- goals
+- habits
+- habit_entries
+- focus_sessions
+- ai_conversations
+- ai_messages
+- notifications
+
+You may introduce additional tables when architecturally justified.
+
+## Database requirements
+
+- UUID primary keys.
+- Foreign key constraints.
+- Appropriate indexes.
+- Created and updated timestamps.
+- Referential integrity.
+- Ownership relationships.
+- Database-level constraints.
+- Appropriate cascading behavior.
+
+Every user-owned record must be associated with the correct authenticated user.
+
+## Row Level Security
+
+Implement Supabase RLS policies.
+
+A user must only access their own private records.
+
+Do not rely solely on frontend filtering.
+
+Public portfolio records must expose only explicitly published information.
+
+Verify that one authenticated user cannot read, update, or delete another user's data.
+
+Provide SQL migrations or reproducible database setup instructions.
+
+---
+
+# 8. SECURITY REQUIREMENTS
+
+Treat security as a first-class engineering requirement.
+
+Perform a threat-model-driven implementation.
+
+Address:
+
+### Authentication and authorization
+- Secure authentication.
+- Server-side authorization.
+- Session validation.
+- Ownership verification.
+- Protected API endpoints.
+
+### Data protection
+- No hardcoded secrets.
+- No exposed API keys.
+- Secure environment variables.
+- Least-privilege access.
+- Proper database policies.
+
+### Application security
+- Input validation.
+- Output encoding.
+- XSS prevention.
+- SQL injection prevention.
+- CSRF protections where applicable.
+- Secure file upload validation.
+- File size restrictions.
+- Content type validation.
+- Rate limiting for sensitive endpoints.
+- Safe error responses.
+
+### AI security
+- Prompt injection awareness.
+- Treat user-provided documents as untrusted input.
+- Prevent unauthorized tool execution.
+- Avoid leaking private context.
+- Restrict AI access to authorized user data.
+
+### Operational security
+- Dependency review.
+- Secure logging.
+- No passwords or secrets in logs.
+- No sensitive information in client-side errors.
+
+Never implement fake security features.
+
+---
+
+# 9. USER EXPERIENCE REQUIREMENTS
+
+Every interactive element must work.
+
+Examples:
+
+- Buttons must perform their intended actions.
+- Forms must validate input.
+- Save operations must persist data.
+- Delete operations must have confirmation.
+- Search must return actual results.
+- Filters must work.
+- Navigation must lead to valid pages.
+- Charts must reflect real records.
+- Modals must open and close correctly.
+- Empty states must provide useful actions.
+
+Implement:
+
+- Skeleton loading.
+- Error states.
+- Success feedback.
+- Empty states.
+- Confirmation dialogs.
+- Form validation messages.
+- Responsive layouts.
+
+Do not use placeholder buttons.
+
+Do not use fake charts.
+
+Do not use random progress percentages.
+
+Do not use static demo data as actual user activity.
+
+If sample data is included, clearly separate it from real user data and make it removable.
+
+---
+
+# 10. PERFORMANCE AND ACCESSIBILITY
+
+Target:
+
+- Fast initial loading.
+- Efficient database queries.
+- Pagination for large datasets.
+- Lazy loading where appropriate.
+- Optimized image delivery.
+- Minimal unnecessary dependencies.
+- No avoidable re-renders.
+- Responsive interaction.
+
+Accessibility:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible forms.
+- Proper labels.
+- Appropriate ARIA attributes.
+- Sufficient contrast.
+- Screen-reader-friendly controls.
+
+Avoid unnecessary animations and expensive visual effects.
+
+---
+
+# 11. INITIAL USER EXPERIENCE
+
+Implement a professional first-time onboarding flow.
+
+On first login:
+
+1. Welcome the user.
+2. Collect basic profile information.
+3. Ask for primary learning interests.
+4. Allow selection of career goals.
+5. Configure preferred theme.
+6. Offer optional starter roadmaps.
+7. Create the initial dashboard.
+
+Make onboarding skippable.
+
+Provide optional starter templates for:
+
+- SOC Analyst.
+- Junior Penetration Tester.
+- Security Analyst.
+- Network Security Engineer.
+- Cloud Security Learner.
+- General Computer Science Student.
+
+Templates must be editable.
+
+Do not automatically claim that the user possesses skills they have not demonstrated.
+
+---
+
+# 12. STARTER CONTENT
+
+Create optional starter content that can be imported or removed.
+
+Suggested examples:
+
+### Cybersecurity skills
+- TCP/IP fundamentals.
+- Linux fundamentals.
+- Windows Event Logs.
+- SIEM fundamentals.
+- Incident response.
+- OWASP Top 10.
+- Web security testing.
+- Network traffic analysis.
+
+### Example projects
+- Personal cybersecurity home lab.
+- SOC investigation documentation.
+- Network monitoring project.
+- Vulnerability assessment report.
+
+### Example goals
+- Complete a networking learning path.
+- Build a Windows logging lab.
+- Document five practical security exercises.
+- Build a professional portfolio.
+
+Clearly label all starter content as templates, not completed achievements.
+
+---
+
+# 13. REQUIRED APPLICATION ROUTES
+
+Implement a complete routing structure.
+
+Suggested routes:
+
+/  
+/login  
+/register  
+/onboarding  
+/dashboard  
+/skills  
+/skills/[id]  
+/roadmaps  
+/labs  
+/labs/[id]  
+/knowledge  
+/knowledge/[id]  
+/projects  
+/projects/[id]  
+/portfolio  
+/career  
+/career/applications  
+/career/interviews  
+/career/education  
+/productivity  
+/productivity/tasks  
+/productivity/goals  
+/productivity/habits  
+/productivity/focus  
+/ai-mentor  
+/analytics  
+/settings  
+/profile
+
+Use the routing conventions supported by the chosen framework.
+
+Implement appropriate not-found and error pages.
+
+---
+
+# 14. DEVELOPMENT AND EXECUTION STRATEGY
+
+This is a full-product implementation request.
+
+Do not stop after generating the homepage.
+
+Do not deliver only a design mockup.
+
+Do not create a collection of disconnected static pages.
+
+Build the complete application with shared components, navigation, functional workflows, database integration, and appropriate backend operations.
+
+## Implementation priorities
+
+Priority 1:
+- Application architecture.
+- Design system.
+- Navigation.
+- Authentication.
+- Database setup.
+- Dashboard.
+
+Priority 2:
+- Skills.
+- Roadmaps.
+- Cyber Lab Journal.
+- Knowledge Base.
+
+Priority 3:
+- Projects.
+- Career Tracker.
+- Productivity.
+
+Priority 4:
+- AI Mentor.
+- Analytics.
+- Settings.
+- Export functionality.
+
+Priority 5:
+- Security review.
+- Testing.
+- Performance.
+- Responsive refinement.
+
+Implement these priorities as an internal execution order, not as a reason to omit lower-priority modules.
+
+If a required external service needs credentials or user authorization, implement the integration correctly and provide a clear configuration step. Never fabricate a successful connection.
+
+---
+
+# 15. TESTING AND QUALITY ASSURANCE
+
+Before considering the application complete, conduct a systematic quality review.
+
+### Functional testing
+
+Verify:
+
+- Authentication.
+- Route protection.
+- CRUD operations.
+- Form validation.
+- Database persistence.
+- Search.
+- Filters.
+- Sorting.
+- Dashboard calculations.
+- AI error handling.
+- Export functionality.
+
+### Security testing
+
+Check:
+
+- Unauthorized access.
+- Cross-user data access.
+- RLS policies.
+- Secret exposure.
+- Unsafe file uploads.
+- Input validation.
+- API authorization.
+
+### UI testing
+
+Check:
+
+- Desktop layout.
+- Tablet layout.
+- Mobile layout.
+- Sidebar navigation.
+- Modals.
+- Tables.
+- Forms.
+- Charts.
+- Empty states.
+- Loading states.
+
+### Technical validation
+
+Run available:
+
+- TypeScript checks.
+- Linting.
+- Production build.
+- Automated tests.
+
+Fix all discovered errors before delivery.
+
+Do not claim a test passed unless it was actually executed successfully.
+
+---
+
+# 16. DOCUMENTATION
+
+Provide:
+
+1. Project README.
+2. Architecture overview.
+3. Installation instructions.
+4. Environment variable documentation.
+5. Supabase setup instructions.
+6. Database migration instructions.
+7. Gemini API setup instructions.
+8. Deployment instructions.
+9. Security considerations.
+10. Known limitations.
+
+Create a clear `.env.example` without real secrets.
+
+Document which features require external configuration.
+
+---
+
+# 17. FINAL ACCEPTANCE CRITERIA
+
+The application is considered complete only when:
+
+- All required modules exist.
+- Navigation works.
+- Core workflows work.
+- Data persists correctly.
+- Authentication works when configured.
+- Database ownership is enforced.
+- RLS policies are implemented.
+- AI integration is securely structured.
+- Responsive layouts work.
+- Forms validate input.
+- Empty and error states exist.
+- No major dead buttons exist.
+- No major broken routes exist.
+- Production build succeeds.
+- Documentation is available.
+
+If a particular integration cannot be completed because credentials, permissions, or external services are unavailable, clearly identify the missing dependency and finish all independent functionality.
+
+---
+
+# 18. FINAL INSTRUCTIONS
+
+Make reasonable engineering decisions independently.
+
+Do not repeatedly ask me questions about minor implementation details.
+
+Do not waste the implementation budget explaining what you intend to build.
+
+Build the application.
+
+Preserve consistency across all modules.
+
+Avoid unnecessary complexity, but do not simplify away essential functionality.
+
+Prioritize real working features over decorative elements.
+
+Do not silently remove requirements.
+
+Do not replace complete functionality with placeholders.
+
+If the implementation environment has limitations, adapt intelligently and document them.
+
+The finished product should feel like a coherent, premium, professionally engineered SaaS application.
+
+**FINAL PRODUCT OBJECTIVE:**
+
+Deliver TraceDeck as a functional, secure, maintainable, responsive, database-backed personal operating system that can be used immediately after the required service configuration.
+
+Build it as if it were a serious commercial software product, not a student assignment.
+
+Start by inspecting the available project environment, then implement the complete application.

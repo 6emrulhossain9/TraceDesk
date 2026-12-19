@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --td-bg: #f6f6f3;
+  --td-surface: #ffffff;
+  --td-surface-subtle: #eff0ec;
+  --td-surface-hover: #f2f3ef;
+  --td-ink: #171d19;
+  --td-ink-muted: #556059;
+  --td-ink-subtle: #707a74;
+  --td-border: #e1e4de;
+  --td-border-strong: #c8cec5;
+  --td-primary: #163a2e;
+  --td-primary-hover: #1e4d3d;
+  --td-primary-ink: #ffffff;
+  --td-accent: #2a6f56;
+  --td-accent-soft: #e6f0ec;
+  --td-success: #1f6e43;
+  --td-warning: #a8640c;
+  --td-danger: #a33838;
+  --td-danger-soft: #f9eded;
+}
+
+.dark {
+  --td-bg: #0d1210;
+  --td-surface: #141b18;
+  --td-surface-subtle: #1b2420;
+  --td-surface-hover: #1e2823;
+  --td-ink: #eaf0ec;
+  --td-ink-muted: #9aa7a0;
+  --td-ink-subtle: #7d8b84;
+  --td-border: #24302b;
+  --td-border-strong: #32433b;
+  --td-primary: #2e755a;
+  --td-primary-hover: #3a8b6c;
+  --td-primary-ink: #f4f8f6;
+  --td-accent: #52a684;
+  --td-accent-soft: #1a2f26;
+  --td-success: #4eb87d;
+  --td-warning: #e09f3e;
+  --td-danger: #df6b6b;
+  --td-danger-soft: #2e1919;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--td-bg);
+  color: var(--td-ink);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+.font-mono-data {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle architectural grid background reserved for hero surfaces */
+.td-drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(22, 58, 46, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 58, 46, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .td-drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(82, 166, 132, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(82, 166, 132, 0.06) 1px, transparent 1px);
+}
